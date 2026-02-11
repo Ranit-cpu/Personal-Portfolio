@@ -1,0 +1,102 @@
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 4rem;
+  background: rgba(10, 14, 13, 0.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(30, 245, 190, 0.08);
+  transition: padding 0.35s ease, border-color 0.3s;
+}
+
+.nav[data-scrolled='true'] {
+  padding: 0.9rem 4rem;
+  border-color: rgba(30, 245, 190, 0.14);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+
+.logo span { color: var(--teal); }
+
+.links {
+  display: flex;
+  gap: 2.4rem;
+  list-style: none;
+}
+
+.link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--gray-light);
+  text-decoration: none;
+  transition: color 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.link:hover { color: var(--white); }
+
+.num {
+  color: var(--teal);
+  margin-right: 0.3rem;
+}
+
+/* Burger */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transform-origin: center;
+}
+
+/* Mobile menu */
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0; right: 0;
+  background: rgba(10, 14, 13, 0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobileLink {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--gray-light);
+  text-decoration: none;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(30, 245, 190, 0.07);
+}
+
+.mobileLink:last-child { border-bottom: none; }
+
+@media (max-width: 768px) {
+  .nav { padding: 1.1rem 1.5rem; }
+  .nav[data-scrolled='true'] { padding: 0.8rem 1.5rem; }
+  .links { display: none; }
+  .burger { display: flex; }
+}

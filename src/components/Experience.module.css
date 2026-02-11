@@ -1,0 +1,84 @@
+.timeline {
+  position: relative;
+  padding-left: 2.2rem;
+}
+
+.line {
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  width: 1px;
+  height: calc(100% - 8px);
+  background: linear-gradient(to bottom, var(--teal), transparent);
+  opacity: 0.3;
+  transform-origin: top;
+}
+
+.item {
+  position: relative;
+  padding-bottom: 3rem;
+}
+
+.item:last-child { padding-bottom: 0; }
+
+.dot {
+  position: absolute;
+  left: -2.575rem;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--teal);
+  cursor: default;
+}
+
+.content { padding-left: 0.25rem; }
+
+.date {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--teal);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.3px;
+}
+
+.role {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+  letter-spacing: -0.3px;
+}
+
+.company {
+  font-size: 0.88rem;
+  color: var(--gray-light);
+  margin-bottom: 0.9rem;
+  font-style: italic;
+}
+
+.bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bullets li {
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.7;
+  padding-left: 1.1rem;
+  position: relative;
+}
+
+.bullets li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-size: 0.68rem;
+  top: 0.22rem;
+}
