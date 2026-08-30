@@ -1,14 +1,27 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useMotionValue, animate } from "framer-motion";
-import { playBootChime } from "../lib/bootChime";
 
 const FIRST = "RANIT";
 const LAST = "SAHA";
+
+// Drop your licensed audio file at public/sounds/boot-chime.mp3
+// (any of .mp3/.ogg/.wav works — just update the extension below to match).
+const BOOT_SOUND_SRC = "./nouveau-jingle-netflix.mp3";
 
 export default function BootIntro() {
   const [visible, setVisible] = useState(true);
   const [percent, setPercent] = useState(0);
   const progress = useMotionValue(0);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    const audio = new Audio(BOOT_SOUND_SRC);
+    audio.preload = "auto";
+    audioRef.current = audio;
+    return () => {
+      audioRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (!visible) return;
@@ -17,15 +30,15 @@ export default function BootIntro() {
     const unlock = () => {
       if (played) return;
       played = true;
-      playBootChime();
+      // Browsers refuse to play audio until a real user gesture
+      // (click/tap/keypress) has occurred, so this only fires from
+      // directly inside the gesture handler. .catch() silences the
+      // benign "no supported source" error if the file isn't in place yet.
+      audioRef.current?.play().catch(() => {});
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("keydown", unlock);
     };
 
-    // Browsers refuse to start an AudioContext until a real user gesture
-    // (click/tap/keypress) has occurred — attempting it beforehand just
-    // produces a silently-blocked context and console warnings, no sound.
-    // So we only create/play it from directly inside the gesture handler.
     window.addEventListener("pointerdown", unlock, { once: true });
     window.addEventListener("keydown", unlock, { once: true });
 
