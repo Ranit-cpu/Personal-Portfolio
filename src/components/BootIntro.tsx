@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useMotionValue, animate } from "framer-motion";
+import { playBootChime } from "../lib/bootChime";
 
 const FIRST = "RANIT";
 const LAST = "SAHA";
@@ -11,6 +12,22 @@ export default function BootIntro() {
 
   useEffect(() => {
     if (!visible) return;
+
+    let played = false;
+    const tryChime = () => {
+      if (played) return;
+      played = true;
+      playBootChime();
+    };
+
+    // Attempt immediately; browsers that block autoplay audio without a
+    // user gesture will silently no-op here, so also arm a one-time
+    // fallback that fires on the visitor's very first interaction.
+    tryChime();
+    const unlock = () => tryChime();
+    window.addEventListener("pointerdown", unlock, { once: true });
+    window.addEventListener("keydown", unlock, { once: true });
+
     const controls = animate(progress, 100, {
       duration: 2,
       ease: "linear",
@@ -19,7 +36,12 @@ export default function BootIntro() {
         setTimeout(() => setVisible(false), 250);
       },
     });
-    return () => controls.stop();
+
+    return () => {
+      controls.stop();
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
   }, [visible, progress]);
 
   return (

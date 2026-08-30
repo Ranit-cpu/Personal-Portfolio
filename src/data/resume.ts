@@ -7,9 +7,8 @@ export const personal = {
   location: "Kolkata, India",
   relocation: "Open to Relocation",
   email: "ranits003@gmail.com",
-  linkedin: "#", // Placeholder — resume references a LinkedIn link but no literal URL was extracted from the PDF.
-  github: "#", // Placeholder — resume references a GitHub link but no literal URL was extracted from the PDF.
-  portfolio: "#", // Placeholder — resume references a Portfolio link but no literal URL was extracted from the PDF.
+  linkedin: "https://www.linkedin.com/in/ranit-saha-b58984225/", // Placeholder — resume references a LinkedIn link but no literal URL was extracted from the PDF.
+  github: "https://github.com/Ranit-cpu", // Placeholder — resume references a GitHub link but no literal URL was extracted from the PDF.
 };
 
 export const skills = {
@@ -80,7 +79,7 @@ export const projects = [
       "Implemented Spring Security, JWT, PostgreSQL and secure REST APIs; integrated services using Spring WebClient for document processing.",
     ],
     flow: ["PDF", "Processing", "Skill Extraction", "Evaluation"],
-    github: "#",
+    github: "https://github.com/Ranit-cpu/resume-ai.git",
   },
   {
     id: "e-challan",
@@ -92,7 +91,7 @@ export const projects = [
       "Developed and deployed Solidity smart contracts for tamper-resistant challan evidence and payment verification, integrating on-chain records with the backend.",
     ],
     flow: ["React", "FastAPI", "SQLAlchemy", "Solidity"],
-    github: "#",
+    github: "https://github.com/Ranit-cpu/Blockchain-EChallan.git",
   },
   {
     id: "memory-allocator",
@@ -104,7 +103,7 @@ export const projects = [
       "Added memory leak detection, double-free prevention and allocation tracking while applying OS memory-management concepts.",
     ],
     flow: ["Memory Pool", "Blocks", "Allocation", "Free List"],
-    github: "#",
+    github: "https://github.com/Ranit-cpu/IBM-2025.git",
   },
 ];
 

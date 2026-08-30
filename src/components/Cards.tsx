@@ -58,38 +58,100 @@ export function CodingProfileCard({
   breakdown: { easy: number; medium: number; hard: number };
 }) {
   const max = breakdown.easy + breakdown.medium + breakdown.hard;
+
+  const profileLinks: Record<string, string> = {
+    TakeUForward: "https://takeuforward.org/profile/Ranit",
+    LeetCode: "https://leetcode.com/u/Rony2003/",
+  };
+
+  const profileUrl = profileLinks[platform];
+
   return (
-    <motion.div
+    <motion.a
+      href={profileUrl}
+      target="_blank"
+      rel="noopener noreferrer"
       whileHover={{ scale: 1.05, y: -4 }}
       transition={{ type: "spring", stiffness: 300, damping: 22 }}
-      className="shrink-0 w-[260px] md:w-[300px] rounded-md border p-5"
-      style={{ borderColor: "var(--border)", background: "var(--surface)" }}
+      className="shrink-0 w-[260px] md:w-[300px] rounded-md border p-5 block cursor-pointer"
+      style={{
+        borderColor: "var(--border)",
+        background: "var(--surface)",
+        textDecoration: "none",
+      }}
+      aria-label={`View ${platform} profile for @${username}`}
     >
       <div className="flex items-baseline justify-between mb-3">
-        <h3 className="font-display text-xl tracking-wide" style={{ color: "var(--text)" }}>
+        <h3
+          className="font-display text-xl tracking-wide"
+          style={{ color: "var(--text)" }}
+        >
           {platform}
         </h3>
-        <span className="text-xs font-mono" style={{ color: "var(--text-faint)" }}>
+
+        <span
+          className="text-xs font-mono"
+          style={{ color: "var(--text-faint)" }}
+        >
           @{username}
         </span>
       </div>
-      <div className="text-3xl font-bold mb-3" style={{ color: "var(--accent)" }}>
+
+      <div
+        className="text-3xl font-bold mb-3"
+        style={{ color: "var(--accent)" }}
+      >
         {solved}
-        <span className="text-sm ml-2 font-normal" style={{ color: "var(--text-faint)" }}>
+        <span
+          className="text-sm ml-2 font-normal"
+          style={{ color: "var(--text-faint)" }}
+        >
           solved
         </span>
       </div>
-      <div className="flex h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.08)" }}>
-        <div style={{ width: `${(breakdown.easy / max) * 100}%`, background: "#4ADE80" }} />
-        <div style={{ width: `${(breakdown.medium / max) * 100}%`, background: "var(--accent)" }} />
-        <div style={{ width: `${(breakdown.hard / max) * 100}%`, background: "#F87171" }} />
+
+      <div
+        className="flex h-1.5 rounded-full overflow-hidden"
+        style={{ background: "rgba(255,255,255,0.08)" }}
+      >
+        <div
+          style={{
+            width: `${(breakdown.easy / max) * 100}%`,
+            background: "#4ADE80",
+          }}
+        />
+
+        <div
+          style={{
+            width: `${(breakdown.medium / max) * 100}%`,
+            background: "var(--accent)",
+          }}
+        />
+
+        <div
+          style={{
+            width: `${(breakdown.hard / max) * 100}%`,
+            background: "#F87171",
+          }}
+        />
       </div>
-      <div className="flex justify-between mt-2 text-[11px] font-mono" style={{ color: "var(--text-faint)" }}>
+
+      <div
+        className="flex justify-between mt-2 text-[11px] font-mono"
+        style={{ color: "var(--text-faint)" }}
+      >
         <span>{breakdown.easy}E</span>
         <span>{breakdown.medium}M</span>
         <span>{breakdown.hard}H</span>
       </div>
-    </motion.div>
+
+      <div
+        className="mt-4 text-xs font-medium"
+        style={{ color: "var(--accent)" }}
+      >
+        View Profile ↗
+      </div>
+    </motion.a>
   );
 }
 
