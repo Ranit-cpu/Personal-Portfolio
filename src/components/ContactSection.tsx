@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Github, Linkedin, Globe, Download } from "lucide-react";
+import { Mail, Phone, MapPin, Github, Linkedin, Download } from "lucide-react";
 import { personal } from "../data/resume";
 
 const links = [
@@ -6,7 +6,6 @@ const links = [
   { label: personal.phone, href: `tel:${personal.phone.replace(/\s/g, "")}`, icon: Phone },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/ranit-saha-b58984225/", icon: Linkedin },
   { label: "GitHub", href: "https://github.com/Ranit-cpu", icon: Github },
-  // { label: "Portfolio", href: personal.portfolio, icon: Globe },
 ];
 
 export default function ContactSection() {
