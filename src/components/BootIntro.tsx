@@ -14,17 +14,18 @@ export default function BootIntro() {
     if (!visible) return;
 
     let played = false;
-    const tryChime = () => {
+    const unlock = () => {
       if (played) return;
       played = true;
       playBootChime();
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
     };
 
-    // Attempt immediately; browsers that block autoplay audio without a
-    // user gesture will silently no-op here, so also arm a one-time
-    // fallback that fires on the visitor's very first interaction.
-    tryChime();
-    const unlock = () => tryChime();
+    // Browsers refuse to start an AudioContext until a real user gesture
+    // (click/tap/keypress) has occurred — attempting it beforehand just
+    // produces a silently-blocked context and console warnings, no sound.
+    // So we only create/play it from directly inside the gesture handler.
     window.addEventListener("pointerdown", unlock, { once: true });
     window.addEventListener("keydown", unlock, { once: true });
 
